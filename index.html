@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kiran Hiremath — Software Engineer · Systems & AI</title>
+<meta name="description" content="Software Engineer with 4+ years at Mercedes-Benz R&D. C++ systems, on-device AI, CI/CD infrastructure, and side projects born from curiosity." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0f11;
+    --bg2: #141518;
+    --bg3: #1a1b1f;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #e8e9eb;
+    --text-muted: #7a7d85;
+    --text-dim: #4a4d57;
+    --accent: #4f8ef7;
+    --accent-bg: rgba(79,142,247,0.1);
+    --accent-border: rgba(79,142,247,0.25);
+    --green: #3ecf8e;
+    --green-bg: rgba(62,207,142,0.1);
+    --amber: #f5a623;
+    --amber-bg: rgba(245,166,35,0.1);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Layout */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid var(--border);
+    background: rgba(14,15,17,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .nav-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 56px;
+  }
+  .nav-name {
+    font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    font-size: 13px; color: var(--text-muted);
+    padding: 6px 10px; border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--bg3); }
+  .nav-links svg { width: 14px; height: 14px; }
+
+  /* Hero */
+  .hero { padding: 80px 0 64px; }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px; font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block; width: 20px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-headline {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #f0f1f3;
+    margin-bottom: 20px;
+    max-width: 640px;
+  }
+  .hero-headline em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 16px; color: var(--text-muted);
+    line-height: 1.7; max-width: 540px;
+    margin-bottom: 32px;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .badge {
+    font-size: 11px; font-weight: 500;
+    padding: 4px 10px; border-radius: 20px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .badge-blue { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+  .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(62,207,142,0.25); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,166,35,0.25); }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    font-size: 13px; font-weight: 500;
+    padding: 9px 18px; border-radius: var(--radius);
+    display: inline-flex; align-items: center; gap: 7px;
+    transition: all 0.15s; cursor: pointer;
+  }
+  .btn svg { width: 14px; height: 14px; }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: #6ba0f9; }
+  .btn-ghost {
+    background: transparent; color: var(--text-muted);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-ghost:hover { color: var(--text); background: var(--bg3); border-color: rgba(255,255,255,0.2); }
+
+  /* Section */
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px; font-weight: 500;
+    color: var(--text-dim);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  /* Impact grid */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .impact-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    transition: border-color 0.2s;
+  }
+  .impact-card:hover { border-color: var(--border-strong); }
+  .impact-num {
+    font-family: var(--mono);
+    font-size: 26px; font-weight: 500;
+    color: #f0f1f3; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .impact-num span { color: var(--accent); }
+  .impact-label { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+
+  /* Projects */
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .proj-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .proj-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .proj-card.featured { border-color: var(--accent-border); }
+  .proj-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 2px;
+  }
+  .proj-title { font-size: 14px; font-weight: 600; color: #f0f1f3; }
+  .proj-tech { font-size: 11px; color: var(--accent); font-weight: 500; font-family: var(--mono); }
+  .proj-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; flex: 1; }
+  .proj-link {
+    font-size: 12px; color: var(--text-dim); font-weight: 500;
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 4px; transition: color 0.15s;
+  }
+  .proj-link:hover { color: var(--accent); }
+  .proj-link svg { width: 12px; height: 12px; }
+  .proj-tag {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    padding: 2px 7px; border-radius: 4px;
+    background: var(--accent-bg); color: var(--accent);
+    border: 1px solid var(--accent-border);
+    align-self: flex-start;
+  }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: flex; gap: 16px; padding-bottom: 32px; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .tl-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+    box-shadow: 0 0 0 3px var(--accent-bg);
+  }
+  .tl-line { width: 1px; background: var(--border); flex: 1; margin-top: 8px; }
+  .tl-item:last-child .tl-line { display: none; }
+  .tl-role { font-size: 15px; font-weight: 600; color: #f0f1f3; margin-bottom: 3px; }
+  .tl-meta { font-size: 12px; color: var(--text-muted); font-family: var(--mono); margin-bottom: 12px; }
+  .tl-wins { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .tl-wins li {
+    font-size: 13px; color: var(--text-muted); line-height: 1.55;
+    padding-left: 14px; position: relative;
+  }
+  .tl-wins li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent); font-size: 11px; top: 1px;
+    font-family: var(--mono);
+  }
+
+  /* Stack */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+  }
+  .stack-group {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px;
+  }
+  .stack-cat {
+    font-family: var(--mono); font-size: 10px; font-weight: 500;
+    color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .stack-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stack-tag {
+    font-size: 11px; color: var(--text-muted);
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 4px; padding: 3px 8px;
+    font-family: var(--mono);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .stack-tag:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* Certs */
+  .cert-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cert-pill {
+    font-size: 12px; color: var(--text-muted);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 6px 14px; display: flex; align-items: center; gap: 6px;
+    background: var(--bg2);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .cert-pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .cert-pill svg { width: 13px; height: 13px; color: var(--accent); flex-shrink: 0; }
+
+  /* Contact */
+  .contact-bar {
+    background: var(--bg2);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .contact-text h3 { font-size: 18px; font-weight: 600; color: #f0f1f3; margin-bottom: 4px; }
+  .contact-text p { font-size: 13px; color: var(--text-muted); }
+  .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    text-align: center;
+  }
+  footer p { font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 56px 0 48px; }
+    .contact-bar { padding: 20px; }
+    .nav-links a span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <span class="nav-name">Kiran Hiremath</span>
+    <div class="nav-links">
+      <a href="https://github.com/KiranH1007" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://www.linkedin.com/in/kiran-hiremath179" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="mailto:kiranhiremath179@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>Email</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero" style="border-top: none; padding-top: 80px;">
+      <div class="hero-eyebrow">Mercedes-Benz R&D · Bangalore · Open to opportunities</div>
+      <h1 class="hero-headline">Software Engineer at the intersection of <em>systems</em> and <em>AI</em></h1>
+      <p class="hero-sub">
+        4+ years in production — shipping <strong>C++ middleware</strong>, <strong>on-device AI systems</strong>, and <strong>CI/CD pipelines</strong> that 8 teams depend on daily. Outside work, I build things: emergency AI apps, fan engagement platforms, automated content pipelines. Curiosity is my default state.
+      </p>
+      <div class="badge-row">
+        <span class="badge badge-blue">Adaptive AUTOSAR</span>
+        <span class="badge badge-blue">RAG · On-device LLMs</span>
+        <span class="badge badge-blue">CI/CD Automation</span>
+        <span class="badge badge-green">C++17 · Python · Rust</span>
+        <span class="badge badge-amber">Patent Nomination</span>
+        <span class="badge badge-amber">Bronze Award</span>
+      </div>
+      <div class="cta-row">
+        <a href="mailto:kiranhiremath179@gmail.com" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Get in touch
+        </a>
+        <a href="https://github.com/KiranH1007" target="_blank" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          View projects
+        </a>
+        <a href="https://www.linkedin.com/in/kiran-hiremath179" target="_blank" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section class="reveal">
+      <p class="section-label">Impact at a glance</p>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <div class="impact-num">1,500<span>+</span></div>
+          <div class="impact-label">Validation hours saved annually via CI pipelines</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-num">€5k<span>+</span></div>
+          <div class="impact-label">Annual savings from license consolidation</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-num">5<span>×</span></div>
+          <div class="impact-label">Teams adopted the C++ SIL framework org-wide</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-num">300<span>+</span></div>
+          <div class="impact-label">AUTOSAR test cases engineered end to end</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-num">30<span>%</span></div>
+          <div class="impact-label">Reduction in team onboarding time</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="reveal">
+      <p class="section-label">Featured projects</p>
+      <div class="proj-grid">
+
+        <div class="proj-card featured">
+          <div class="proj-icon" style="background: rgba(79,142,247,0.12);">🤖</div>
+          <span class="proj-tag">Production · Mercedes-Benz</span>
+          <div class="proj-title">AutoLog Expert Advisor</div>
+          <div class="proj-tech">RAG · Gemma SLM · Sentence Transformers · Streamlit</div>
+          <div class="proj-desc">On-device log analysis system using a locally-hosted small language model. Classifies ECU log patterns across OTA, Diagnostics, and Powertrain — cutting manual analysis from half a day to minutes.</div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-icon" style="background: rgba(239,68,68,0.12);">🚨</div>
+          <div class="proj-title">Rapid Response AI</div>
+          <div class="proj-tech">Gemini 2.5 Flash · TypeScript · Google Cloud Run</div>
+          <div class="proj-desc">Emergency situation analysis chatbot built during Google Cloud Run Hackathon. Structured guidance in crisis scenarios with fast multimodal inference.</div>
+          <a class="proj-link" href="https://github.com/KiranH1007/rapidresponseai" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-icon" style="background: rgba(62,207,142,0.12);">⚾</div>
+          <div class="proj-title">MLB Fan Connect</div>
+          <div class="proj-tech">Kotlin · GCP · TF-IDF · Recommendations</div>
+          <div class="proj-desc">Fan engagement app for the MLB Hackathon on Google Cloud Platform. TF-IDF driven personalisation engine for real-time content recommendations.</div>
+          <a class="proj-link" href="https://github.com/KiranH1007/-MLB-fan-engagement-project" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-icon" style="background: rgba(245,166,35,0.12);">🎬</div>
+          <div class="proj-title">YouTube Automation Pipeline</div>
+          <div class="proj-tech">Google Cloud · Gemini · TTS · n8n · Python</div>
+          <div class="proj-desc">Fully automated content pipeline: script generation, text-to-speech, multilingual subtitle generation, and auto-publishing. Built for a family cooking channel — zero manual steps from idea to live video.</div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-icon" style="background: rgba(245,166,35,0.12);">📍</div>
+          <div class="proj-title">Connected Vehicle Recommender</div>
+          <div class="proj-tech">Real-time Telemetry · Geo-fencing · In-vehicle AI</div>
+          <div class="proj-desc">Personalised in-vehicle recommendation engine using live telemetry and geo-fencing for driver-specific suggestions. Achieved a patent nomination for algorithmic innovation.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="reveal">
+      <p class="section-label">Experience</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div>
+            <div class="tl-role">Adaptive AUTOSAR Engineer</div>
+            <div class="tl-meta">Mercedes-Benz R&D India · May 2022 – Present</div>
+            <ul class="tl-wins">
+              <li>C++ SIL framework using Linux socket APIs to simulate ECU behaviour — adopted by 5 teams across Diagnostics, Security, and Communication</li>
+              <li>GitLab CI sub-pipelines for full-release automation across 5 teams, saving 1,500+ annual validation hours</li>
+              <li>On-premise CI infrastructure eliminating CANoe license conflicts across 8 teams, saving €5,000/year</li>
+              <li>300+ test cases for AUTOSAR stack (SOME/IP, S2S, IPC) covering serialisation, service discovery, and edge cases</li>
+              <li>On-device RAG log system with locally-hosted Gemma — cut manual ECU log analysis from hours to minutes</li>
+              <li>Scrum Master: mentored 4 junior engineers, reduced onboarding time by 30%</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div>
+            <div class="tl-role">Graduate Engineer Trainee</div>
+            <div class="tl-meta">Mercedes-Benz R&D India · Aug 2021 – May 2022</div>
+            <ul class="tl-wins">
+              <li>Patent-nominated in-vehicle recommendation engine using real-time telemetry and geo-fencing</li>
+              <li>C# test framework via socket communication deployed across SOME/IP, Diagnostics, and Security teams</li>
+              <li>Python E2E pipelines via REST APIs with Jira Xray traceability — saving 800+ hours/year across 8 teams</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section class="reveal">
+      <p class="section-label">Technical stack</p>
+      <div class="stack-grid">
+        <div class="stack-group">
+          <div class="stack-cat">Embedded & Middleware</div>
+          <div class="stack-tags">
+            <span class="stack-tag">Adaptive AUTOSAR</span>
+            <span class="stack-tag">SOME/IP</span>
+            <span class="stack-tag">ara::com</span>
+            <span class="stack-tag">IPC</span>
+            <span class="stack-tag">S2S</span>
+            <span class="stack-tag">SOA</span>
+            <span class="stack-tag">QNX</span>
+            <span class="stack-tag">POSIX</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-cat">Languages & Build</div>
+          <div class="stack-tags">
+            <span class="stack-tag">C++17</span>
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">C#</span>
+            <span class="stack-tag">Rust</span>
+            <span class="stack-tag">Kotlin</span>
+            <span class="stack-tag">TypeScript</span>
+            <span class="stack-tag">CMake</span>
+            <span class="stack-tag">Bazel</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-cat">AI & Agentic Systems</div>
+          <div class="stack-tags">
+            <span class="stack-tag">RAG</span>
+            <span class="stack-tag">SLMs</span>
+            <span class="stack-tag">LangChain</span>
+            <span class="stack-tag">Hugging Face</span>
+            <span class="stack-tag">Gemini</span>
+            <span class="stack-tag">Sentence Transformers</span>
+            <span class="stack-tag">n8n</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-cat">DevOps & Cloud</div>
+          <div class="stack-tags">
+            <span class="stack-tag">GitLab CI</span>
+            <span class="stack-tag">Docker</span>
+            <span class="stack-tag">Kubernetes</span>
+            <span class="stack-tag">GCP</span>
+            <span class="stack-tag">Azure</span>
+            <span class="stack-tag">Terraform</span>
+            <span class="stack-tag">Grafana</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certs -->
+    <section class="reveal">
+      <p class="section-label">Recognition & certifications</p>
+      <div class="cert-row">
+        <span class="cert-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          Bronze Award — CI/CD Infrastructure
+        </span>
+        <span class="cert-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          Patent Nomination — Connected Vehicle Engine
+        </span>
+        <span class="cert-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          SAFe® 6 Scrum Master (2025)
+        </span>
+        <span class="cert-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Azure Fundamentals — Microsoft
+        </span>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="reveal" style="border-top: none; padding-bottom: 80px;">
+      <div class="contact-bar">
+        <div class="contact-text">
+          <h3>Open to the right opportunity</h3>
+          <p>Systems engineering, AI/ML infrastructure, Edge AI, or AUTOSAR platforms — let's talk.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:kiranhiremath179@gmail.com" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email me
+          </a>
+          <a href="https://www.linkedin.com/in/kiran-hiremath179" target="_blank" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>kiranhiremath179@gmail.com · Bangalore, India · Built from scratch, no templates</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
