@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
   :root {
     --bg: #0e0f11;
     --bg2: #141518;
@@ -32,9 +32,9 @@
     --radius: 10px;
     --radius-lg: 16px;
   }
-
+ 
   html { scroll-behavior: smooth; }
-
+ 
   body {
     font-family: var(--sans);
     background: var(--bg);
@@ -42,17 +42,15 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-
+ 
   a { color: inherit; text-decoration: none; }
-
-  /* Layout */
+ 
   .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-
-  /* Nav */
+ 
   nav {
     position: sticky; top: 0; z-index: 100;
     border-bottom: 1px solid var(--border);
-    background: rgba(14,15,17,0.85);
+    background: rgba(14,15,17,0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
@@ -60,10 +58,7 @@
     display: flex; justify-content: space-between; align-items: center;
     height: 56px;
   }
-  .nav-name {
-    font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
-    color: var(--text);
-  }
+  .nav-name { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
   .nav-links { display: flex; gap: 4px; }
   .nav-links a {
     font-size: 13px; color: var(--text-muted);
@@ -73,8 +68,7 @@
   }
   .nav-links a:hover { color: var(--text); background: var(--bg3); }
   .nav-links svg { width: 14px; height: 14px; }
-
-  /* Hero */
+ 
   .hero { padding: 80px 0 64px; }
   .hero-eyebrow {
     font-family: var(--mono);
@@ -85,27 +79,19 @@
     display: flex; align-items: center; gap: 8px;
   }
   .hero-eyebrow::before {
-    content: '';
-    display: inline-block; width: 20px; height: 1px;
-    background: var(--accent);
+    content: ''; display: inline-block;
+    width: 20px; height: 1px; background: var(--accent);
   }
   .hero-headline {
     font-size: clamp(28px, 5vw, 40px);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    color: #f0f1f3;
-    margin-bottom: 20px;
-    max-width: 640px;
+    font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.03em; color: #f0f1f3;
+    margin-bottom: 20px; max-width: 640px;
   }
-  .hero-headline em {
-    font-style: normal;
-    color: var(--accent);
-  }
+  .hero-headline em { font-style: normal; color: var(--accent); }
   .hero-sub {
     font-size: 16px; color: var(--text-muted);
-    line-height: 1.7; max-width: 540px;
-    margin-bottom: 32px;
+    line-height: 1.7; max-width: 540px; margin-bottom: 32px;
   }
   .hero-sub strong { color: var(--text); font-weight: 500; }
   .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
@@ -117,6 +103,7 @@
   .badge-blue { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
   .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(62,207,142,0.25); }
   .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,166,35,0.25); }
+ 
   .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
   .btn {
     font-size: 13px; font-weight: 500;
@@ -125,17 +112,14 @@
     transition: all 0.15s; cursor: pointer;
   }
   .btn svg { width: 14px; height: 14px; }
-  .btn-primary {
-    background: var(--accent); color: #fff;
-  }
+  .btn-primary { background: var(--accent); color: #fff; }
   .btn-primary:hover { background: #6ba0f9; }
   .btn-ghost {
     background: transparent; color: var(--text-muted);
     border: 1px solid var(--border-strong);
   }
   .btn-ghost:hover { color: var(--text); background: var(--bg3); border-color: rgba(255,255,255,0.2); }
-
-  /* Section */
+ 
   section { padding: 56px 0; border-top: 1px solid var(--border); }
   .section-label {
     font-family: var(--mono);
@@ -144,41 +128,34 @@
     letter-spacing: 0.12em; text-transform: uppercase;
     margin-bottom: 28px;
   }
-
-  /* Impact grid */
+ 
   .impact-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 10px;
   }
   .impact-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px 16px;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 16px;
     transition: border-color 0.2s;
   }
   .impact-card:hover { border-color: var(--border-strong); }
   .impact-num {
     font-family: var(--mono);
     font-size: 26px; font-weight: 500;
-    color: #f0f1f3; line-height: 1;
-    margin-bottom: 6px;
+    color: #f0f1f3; line-height: 1; margin-bottom: 6px;
   }
   .impact-num span { color: var(--accent); }
   .impact-label { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
-
-  /* Projects */
+ 
   .proj-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 12px;
   }
   .proj-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 22px;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 22px;
     display: flex; flex-direction: column; gap: 10px;
     transition: border-color 0.2s, transform 0.2s;
   }
@@ -202,13 +179,13 @@
   .proj-tag {
     display: inline-block; font-size: 10px; font-weight: 500;
     padding: 2px 7px; border-radius: 4px;
-    background: var(--accent-bg); color: var(--accent);
-    border: 1px solid var(--accent-border);
     align-self: flex-start;
   }
-
-  /* Timeline */
-  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tag-poc { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,166,35,0.25); }
+  .tag-side { background: var(--green-bg); color: var(--green); border: 1px solid rgba(62,207,142,0.25); }
+  .tag-hackathon { background: rgba(139,92,246,0.1); color: #a78bfa; border: 1px solid rgba(139,92,246,0.25); }
+ 
+  .timeline { display: flex; flex-direction: column; }
   .tl-item { display: flex; gap: 16px; padding-bottom: 32px; }
   .tl-left { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
   .tl-dot {
@@ -230,8 +207,7 @@
     color: var(--accent); font-size: 11px; top: 1px;
     font-family: var(--mono);
   }
-
-  /* Stack */
+ 
   .stack-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -255,44 +231,61 @@
     transition: color 0.15s, border-color 0.15s;
   }
   .stack-tag:hover { color: var(--text); border-color: var(--border-strong); }
-
-  /* Certs */
-  .cert-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cert-pill {
-    font-size: 12px; color: var(--text-muted);
-    border: 1px solid var(--border); border-radius: 20px;
-    padding: 6px 14px; display: flex; align-items: center; gap: 6px;
-    background: var(--bg2);
-    transition: border-color 0.15s, color 0.15s;
+ 
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
   }
-  .cert-pill:hover { border-color: var(--border-strong); color: var(--text); }
-  .cert-pill svg { width: 13px; height: 13px; color: var(--accent); flex-shrink: 0; }
-
-  /* Contact */
+  .cert-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--border-strong); }
+  .cert-card a { display: contents; }
+  .cert-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--accent-bg); border: 1px solid var(--accent-border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cert-icon svg { width: 15px; height: 15px; color: var(--accent); }
+  .cert-name { font-size: 13px; font-weight: 500; color: #f0f1f3; margin-bottom: 2px; line-height: 1.3; }
+  .cert-issuer { font-size: 11px; color: var(--text-muted); font-family: var(--mono); }
+  .cert-link-label {
+    font-size: 10px; color: var(--accent); margin-top: 4px;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .cert-link-label svg { width: 9px; height: 9px; }
+ 
+  .award-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .award-pill {
+    font-size: 12px; font-weight: 500;
+    padding: 7px 14px; border-radius: 20px;
+    display: flex; align-items: center; gap: 6px;
+    background: var(--amber-bg); color: var(--amber);
+    border: 1px solid rgba(245,166,35,0.25);
+  }
+  .award-pill svg { width: 13px; height: 13px; }
+ 
   .contact-bar {
-    background: var(--bg2);
-    border: 1px solid var(--accent-border);
-    border-radius: var(--radius-lg);
-    padding: 28px 32px;
+    background: var(--bg2); border: 1px solid var(--accent-border);
+    border-radius: var(--radius-lg); padding: 28px 32px;
     display: flex; justify-content: space-between; align-items: center;
     flex-wrap: wrap; gap: 20px;
   }
   .contact-text h3 { font-size: 18px; font-weight: 600; color: #f0f1f3; margin-bottom: 4px; }
   .contact-text p { font-size: 13px; color: var(--text-muted); }
   .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
-
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 0;
-    text-align: center;
-  }
+ 
+  footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; }
   footer p { font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
-
-  /* Scroll reveal */
+ 
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
   .reveal.visible { opacity: 1; transform: none; }
-
+ 
   @media (max-width: 600px) {
     .hero { padding: 56px 0 48px; }
     .contact-bar { padding: 20px; }
@@ -301,7 +294,7 @@
 </style>
 </head>
 <body>
-
+ 
 <nav>
   <div class="container nav-inner">
     <span class="nav-name">Kiran Hiremath</span>
@@ -321,23 +314,21 @@
     </div>
   </div>
 </nav>
-
+ 
 <main>
   <div class="container">
-
-    <!-- Hero -->
+ 
     <section class="hero" style="border-top: none; padding-top: 80px;">
       <div class="hero-eyebrow">Mercedes-Benz R&D · Bangalore · Open to opportunities</div>
       <h1 class="hero-headline">Software Engineer at the intersection of <em>systems</em> and <em>AI</em></h1>
       <p class="hero-sub">
-        4+ years in production — shipping <strong>C++ middleware</strong>, <strong>on-device AI systems</strong>, and <strong>CI/CD pipelines</strong> that 8 teams depend on daily. Outside work, I build things: emergency AI apps, fan engagement platforms, automated content pipelines. Curiosity is my default state.
+        4+ years in production at Mercedes-Benz R&D — shipping <strong>C++ middleware</strong>, <strong>on-device AI systems</strong>, and <strong>CI/CD pipelines</strong> across 8 teams. Outside work, I build things: AI emergency responders, fan platforms, fully automated content pipelines. Curiosity is my default state.
       </p>
       <div class="badge-row">
         <span class="badge badge-blue">Adaptive AUTOSAR</span>
         <span class="badge badge-blue">RAG · On-device LLMs</span>
         <span class="badge badge-blue">CI/CD Automation</span>
         <span class="badge badge-green">C++17 · Python · Rust</span>
-        <span class="badge badge-amber">Patent Nomination</span>
         <span class="badge badge-amber">Bronze Award</span>
       </div>
       <div class="cta-row">
@@ -355,7 +346,7 @@
         </a>
       </div>
     </section>
-
+ 
     <!-- Impact -->
     <section class="reveal">
       <p class="section-label">Impact at a glance</p>
@@ -366,75 +357,79 @@
         </div>
         <div class="impact-card">
           <div class="impact-num">€5k<span>+</span></div>
-          <div class="impact-label">Annual savings from license consolidation</div>
+          <div class="impact-label">Annual licensing costs eliminated</div>
         </div>
         <div class="impact-card">
-          <div class="impact-num">5<span>×</span></div>
-          <div class="impact-label">Teams adopted the C++ SIL framework org-wide</div>
+          <div class="impact-num">8</div>
+          <div class="impact-label">Teams using the CI infrastructure daily</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-num">5</div>
+          <div class="impact-label">Teams adopted the C++ SIL framework</div>
         </div>
         <div class="impact-card">
           <div class="impact-num">300<span>+</span></div>
           <div class="impact-label">AUTOSAR test cases engineered end to end</div>
         </div>
-        <div class="impact-card">
-          <div class="impact-num">30<span>%</span></div>
-          <div class="impact-label">Reduction in team onboarding time</div>
-        </div>
       </div>
     </section>
-
+ 
     <!-- Projects -->
     <section class="reveal">
       <p class="section-label">Featured projects</p>
       <div class="proj-grid">
-
+ 
         <div class="proj-card featured">
           <div class="proj-icon" style="background: rgba(79,142,247,0.12);">🤖</div>
-          <span class="proj-tag">Production · Mercedes-Benz</span>
+          <span class="proj-tag tag-poc">Internal POC</span>
           <div class="proj-title">AutoLog Expert Advisor</div>
           <div class="proj-tech">RAG · Gemma SLM · Sentence Transformers · Streamlit</div>
-          <div class="proj-desc">On-device log analysis system using a locally-hosted small language model. Classifies ECU log patterns across OTA, Diagnostics, and Powertrain — cutting manual analysis from half a day to minutes.</div>
+          <div class="proj-desc">On-device ECU log analysis using a locally-hosted small language model. Classifies log patterns across OTA, Diagnostics, and Powertrain domains — reducing manual analysis from hours to minutes.</div>
         </div>
-
+ 
         <div class="proj-card">
           <div class="proj-icon" style="background: rgba(239,68,68,0.12);">🚨</div>
+          <span class="proj-tag tag-hackathon">Hackathon · GCP</span>
           <div class="proj-title">Rapid Response AI</div>
-          <div class="proj-tech">Gemini 2.5 Flash · TypeScript · Google Cloud Run</div>
-          <div class="proj-desc">Emergency situation analysis chatbot built during Google Cloud Run Hackathon. Structured guidance in crisis scenarios with fast multimodal inference.</div>
+          <div class="proj-tech">Gemini 2.5 Flash · TypeScript · Cloud Run</div>
+          <div class="proj-desc">Analyses accident scenes, triages severity, and delivers structured first-response instructions in real time. Built during Google Cloud Run Hackathon using Gemini multimodal inference.</div>
           <a class="proj-link" href="https://github.com/KiranH1007/rapidresponseai" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             View on GitHub
           </a>
         </div>
-
+ 
         <div class="proj-card">
           <div class="proj-icon" style="background: rgba(62,207,142,0.12);">⚾</div>
+          <span class="proj-tag tag-hackathon">Hackathon · MLB</span>
           <div class="proj-title">MLB Fan Connect</div>
           <div class="proj-tech">Kotlin · GCP · TF-IDF · Recommendations</div>
-          <div class="proj-desc">Fan engagement app for the MLB Hackathon on Google Cloud Platform. TF-IDF driven personalisation engine for real-time content recommendations.</div>
+          <div class="proj-desc">Fan engagement app built for the MLB Hackathon on Google Cloud. TF-IDF driven personalisation engine delivering real-time content recommendations based on user behaviour.</div>
           <a class="proj-link" href="https://github.com/KiranH1007/-MLB-fan-engagement-project" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             View on GitHub
           </a>
         </div>
-
+ 
         <div class="proj-card">
           <div class="proj-icon" style="background: rgba(245,166,35,0.12);">🎬</div>
-          <div class="proj-title">YouTube Automation Pipeline</div>
+          <span class="proj-tag tag-side">Side project</span>
+          <div class="proj-title">ContentFlow</div>
           <div class="proj-tech">Google Cloud · Gemini · TTS · n8n · Python</div>
-          <div class="proj-desc">Fully automated content pipeline: script generation, text-to-speech, multilingual subtitle generation, and auto-publishing. Built for a family cooking channel — zero manual steps from idea to live video.</div>
+          <div class="proj-desc">Fully automated video publishing pipeline — from idea to live YouTube video with zero manual steps. Handles script generation, text-to-speech narration, multilingual subtitle generation, and auto-publishing.</div>
         </div>
-
+ 
         <div class="proj-card">
-          <div class="proj-icon" style="background: rgba(245,166,35,0.12);">📍</div>
-          <div class="proj-title">Connected Vehicle Recommender</div>
+          <div class="proj-icon" style="background: rgba(139,92,246,0.12);">🚗</div>
+          <span class="proj-tag" style="background: rgba(139,92,246,0.1); color: #a78bfa; border: 1px solid rgba(139,92,246,0.25);">Mercedes-Benz R&D</span>
+          <div class="proj-title">DriveContext</div>
           <div class="proj-tech">Real-time Telemetry · Geo-fencing · In-vehicle AI</div>
-          <div class="proj-desc">Personalised in-vehicle recommendation engine using live telemetry and geo-fencing for driver-specific suggestions. Achieved a patent nomination for algorithmic innovation.</div>
+          <div class="proj-desc">Personalised in-vehicle recommendation engine using live vehicle telemetry and geo-fencing to surface driver-specific, location-aware suggestions. Nominated for a patent for algorithmic innovation.</div>
         </div>
-
+ 
       </div>
     </section>
-
+ 
     <!-- Experience -->
     <section class="reveal">
       <p class="section-label">Experience</p>
@@ -445,12 +440,12 @@
             <div class="tl-role">Adaptive AUTOSAR Engineer</div>
             <div class="tl-meta">Mercedes-Benz R&D India · May 2022 – Present</div>
             <ul class="tl-wins">
-              <li>C++ SIL framework using Linux socket APIs to simulate ECU behaviour — adopted by 5 teams across Diagnostics, Security, and Communication</li>
-              <li>GitLab CI sub-pipelines for full-release automation across 5 teams, saving 1,500+ annual validation hours</li>
-              <li>On-premise CI infrastructure eliminating CANoe license conflicts across 8 teams, saving €5,000/year</li>
-              <li>300+ test cases for AUTOSAR stack (SOME/IP, S2S, IPC) covering serialisation, service discovery, and edge cases</li>
-              <li>On-device RAG log system with locally-hosted Gemma — cut manual ECU log analysis from hours to minutes</li>
-              <li>Scrum Master: mentored 4 junior engineers, reduced onboarding time by 30%</li>
+              <li>Built a C++ SIL framework using Linux socket APIs to simulate ECU behaviour without hardware — adopted by 5 teams across Diagnostics, Security, and Communication</li>
+              <li>Deployed GitLab CI sub-pipelines for full-release automation across 5 teams, saving 1,500+ annual validation hours</li>
+              <li>Set up on-premise CI infrastructure eliminating CANoe license conflicts across 8 teams, saving €5,000/year</li>
+              <li>Engineered 300+ test cases for the AUTOSAR communication stack covering SOME/IP, S2S, and IPC edge cases</li>
+              <li>Built AutoLog Expert Advisor — an on-device RAG system using locally-hosted Gemma to classify ECU logs and auto-suggest fixes</li>
+              <li>Scrum Master for the team — ran sprint planning, code reviews, and mentored 4 junior engineers</li>
             </ul>
           </div>
         </div>
@@ -460,15 +455,15 @@
             <div class="tl-role">Graduate Engineer Trainee</div>
             <div class="tl-meta">Mercedes-Benz R&D India · Aug 2021 – May 2022</div>
             <ul class="tl-wins">
-              <li>Patent-nominated in-vehicle recommendation engine using real-time telemetry and geo-fencing</li>
-              <li>C# test framework via socket communication deployed across SOME/IP, Diagnostics, and Security teams</li>
-              <li>Python E2E pipelines via REST APIs with Jira Xray traceability — saving 800+ hours/year across 8 teams</li>
+              <li>Built DriveContext — an in-vehicle recommendation engine using real-time telemetry and geo-fencing, nominated for a patent</li>
+              <li>Developed a C# test framework via socket communication deployed across SOME/IP, Diagnostics, and Security teams</li>
+              <li>Automated Python E2E pipelines with Jira Xray traceability — saving 800+ hours/year across 8 teams</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
-
+ 
     <!-- Stack -->
     <section class="reveal">
       <p class="section-label">Technical stack</p>
@@ -525,30 +520,78 @@
         </div>
       </div>
     </section>
-
-    <!-- Certs -->
+ 
+    <!-- Certifications -->
     <section class="reveal">
-      <p class="section-label">Recognition & certifications</p>
-      <div class="cert-row">
-        <span class="cert-pill">
+      <p class="section-label">Certifications & recognition</p>
+      <div class="cert-grid">
+ 
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div>
+            <div class="cert-name">SAFe® 6 Scrum Master</div>
+            <div class="cert-issuer">Scaled Agile · 2025</div>
+            <a href="https://www.credly.com/badges/1929d87a-e3ca-4192-8d1b-d4acf8582518/public_url" target="_blank" rel="noopener" class="cert-link-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Verify on Credly
+            </a>
+          </div>
+        </div>
+ 
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div>
+            <div class="cert-name">Azure Fundamentals</div>
+            <div class="cert-issuer">Microsoft · 2021</div>
+            <a href="https://www.credly.com/badges/32729a31-0104-4855-a728-3f3832dfd899" target="_blank" rel="noopener" class="cert-link-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Verify on Credly
+            </a>
+          </div>
+        </div>
+ 
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <div>
+            <div class="cert-name">Product Management in Data Science</div>
+            <div class="cert-issuer">365 Data Science · 2025</div>
+            <a href="https://learn.365datascience.com/certificates/CC-B07E383E4A/" target="_blank" rel="noopener" class="cert-link-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Verify certificate
+            </a>
+          </div>
+        </div>
+ 
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="cert-name">Ethics in Data Science</div>
+            <div class="cert-issuer">Credly · 2024</div>
+            <a href="https://www.credly.com/badges/f35dc12c-40e4-43b1-bd24-049ac49ab1e0/public_url" target="_blank" rel="noopener" class="cert-link-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Verify on Credly
+            </a>
+          </div>
+        </div>
+ 
+      </div>
+ 
+      <div class="award-row">
+        <span class="award-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
-          Bronze Award — CI/CD Infrastructure
-        </span>
-        <span class="cert-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-          Patent Nomination — Connected Vehicle Engine
-        </span>
-        <span class="cert-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          SAFe® 6 Scrum Master (2025)
-        </span>
-        <span class="cert-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-          Azure Fundamentals — Microsoft
+          Bronze Award — CI/CD Infrastructure · Mercedes-Benz R&D
         </span>
       </div>
     </section>
-
+ 
     <!-- Contact -->
     <section class="reveal" style="border-top: none; padding-bottom: 80px;">
       <div class="contact-bar">
@@ -568,22 +611,22 @@
         </div>
       </div>
     </section>
-
+ 
   </div>
 </main>
-
+ 
 <footer>
   <div class="container">
     <p>kiranhiremath179@gmail.com · Bangalore, India · Built from scratch, no templates</p>
   </div>
 </footer>
-
+ 
 <script>
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
-
+ 
 </body>
 </html>
